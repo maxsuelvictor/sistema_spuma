@@ -70662,7 +70662,7 @@ var
   sqlUnion: String;
 begin
 
-   if (Input[0] = 21) or (Input[0] = 22) then
+   if (Input[0] = 21) or (Input[0] = 22) or (Input[0] = 24) then
       sqlUnion := enSqlOprEtq ;
 
    PCP_SQ_M_ETQ.Close;
@@ -71029,7 +71029,7 @@ begin
 
            PCP_SQ_M_ETQ.CommandText := PCP_SQ_M_ETQ.CommandText +
                ' order by etq.dta_criacao desc, etq.cod_barra ' ;
-      end;
+      end
 
    else if Input[0] = 24 then
       begin
