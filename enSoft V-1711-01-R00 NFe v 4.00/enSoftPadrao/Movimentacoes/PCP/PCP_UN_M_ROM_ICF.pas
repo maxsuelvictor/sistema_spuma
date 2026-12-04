@@ -48,6 +48,9 @@ type
     txtPedido: TEdit;
     btnRealocarEtiq: TBitBtn;
     BUS_CD_M_ETQ: TClientDataSet;
+    rgInformaCor: TRadioGroup;
+    lboxCorAbater: TListBox;
+    Label2: TLabel;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure grdItensIButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -101,7 +104,7 @@ implementation
 
 {$R *.dfm}
 
-uses uDmGeral, uProxy, PCP_UN_M_ROM_ICF_REE;
+uses uDmGeral,enFunc, uProxy, PCP_UN_M_ROM_ICF_REE;
 
 function TPCP_FM_M_ROM_ICF.AtualizarQtdeConferida(incrementar: boolean; id_item,
   id_cor, id_tamanho: integer; nome_ite: String; pedido: Integer): Boolean;
@@ -515,7 +518,7 @@ begin
                  // id_cor, id_tamanho e nome_ite igual e alterar o id_pedido para o id_pedido da etiqueta que foi deletada.
                  // Lembrando que o sistema irá atrás de uma etiqueta do pedido que o usuário digitou na hora de retirar o produto.
 
-
+                    // Esse código abaixo foi para o método: AtualizarQtdeConferida
                  {
                  if pedido <> dmGeral.PCP_CD_M_ROM_ICF.FieldByName('id_pedido').AsInteger then
                     begin
@@ -941,6 +944,27 @@ begin
                BUS_CD_M_ETQ.DataRequest(VarArrayOf([0,'-1']));
     // ---------------------------
 
+
+    // Maxsuel Victor, 04/12/2025
+    dmGeral.BUS_CD_C_COR.Close;
+    dmGeral.BUS_CD_C_COR.Data := dmGeral.BUS_CD_C_COR.DataRequest(VarArrayOf([1, '%']));
+
+    if not dmGeral.BUS_CD_C_COR.IsEmpty then
+       begin
+         dmGeral.BUS_CD_C_COR.First;
+         while not dmGeral.BUS_CD_C_COR.eof do
+           begin
+             lboxCorAbater.Items.Add(StrZero(dmGeral.BUS_CD_C_COR.FieldByName('ID_COR').AsFloat,2,0) +
+                                 ' - ' + dmGeral.BUS_CD_C_COR.FieldByName('DESCRICAO').AsString);
+             dmGeral.BUS_CD_C_COR.Next;
+           end;
+         lboxCorAbater.ItemIndex := 0;
+        end;
+    dmGeral.BUS_CD_C_COR.Close;
+
+    // ---------------------------
+
+
     ExibirTotais;
 
     btnAddIteClick(self);
@@ -1120,7 +1144,8 @@ begin
        end;
 
     if grdPedIcf.Focused or btnSair.Focused or btnGravar.Focused or
-       grdRomItens.Focused or txtPedido.Focused or btnRealocarEtiq.Focused then
+       grdRomItens.Focused or txtPedido.Focused or btnRealocarEtiq.Focused or
+       lboxCorAbater.Focused or rgInformaCor.Focused then
        begin
          pnlIte.Enabled := false;
          //pnlCorTamanho.Visible := false;

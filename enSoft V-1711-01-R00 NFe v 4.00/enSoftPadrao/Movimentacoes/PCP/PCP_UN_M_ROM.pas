@@ -1165,10 +1165,27 @@ begin
         PCP_FM_M_ROM_ICF.lblTitulo.Color := clBlue;
         PCP_FM_M_ROM_ICF.btnGravar.Visible  := false;
         PCP_FM_M_ROM_ICF.lblTitulo.caption  := 'Retirar item da carga';
+
         PCP_FM_M_ROM_ICF.txtPedido.TabStop  := true;
         PCP_FM_M_ROM_ICF.txtPedido.color    := clWhite;
         PCP_FM_M_ROM_ICF.txtPedido.enabled  := true;
         PCP_FM_M_ROM_ICF.txtPedido.ReadOnly := false;
+
+        // Maxsuel Victor - 04/12/2026
+        PCP_FM_M_ROM_ICF.rgInformaCor.TabStop   := true;
+        PCP_FM_M_ROM_ICF.rgInformaCor.color     := clWhite;
+        PCP_FM_M_ROM_ICF.rgInformaCor.enabled   := true;
+        PCP_FM_M_ROM_ICF.rgInformaCor.ItemIndex := 0;
+        //PCP_FM_M_ROM_ICF.rgInformaCor.ReadOnly := false;
+
+        PCP_FM_M_ROM_ICF.lboxCorAbater.TabStop    := true;
+        PCP_FM_M_ROM_ICF.lboxCorAbater.color      := clWhite;
+        PCP_FM_M_ROM_ICF.lboxCorAbater.enabled    := true;
+        PCP_FM_M_ROM_ICF.lboxCorAbater.ItemIndex  := 0;
+        //PCP_FM_M_ROM_ICF.lboxCorAbater.ReadOnly := false;
+        // ----------------------------
+
+
         PCP_FM_M_ROM_ICF.btnRealocarEtiq.Visible := false;
 
         // PCP_FM_M_ROM_ICF.visible := false;

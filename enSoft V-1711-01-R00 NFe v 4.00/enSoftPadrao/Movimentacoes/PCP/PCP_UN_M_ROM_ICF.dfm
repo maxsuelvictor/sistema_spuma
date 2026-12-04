@@ -73,7 +73,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
           40)
         object btnGravar: TButton
           AlignWithMargins = True
-          Left = 622
+          Left = 610
           Top = 4
           Width = 103
           Height = 0
@@ -91,7 +91,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
         end
         object btnSair: TButton
           AlignWithMargins = True
-          Left = 726
+          Left = 714
           Top = 4
           Width = 105
           Height = 0
@@ -209,7 +209,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
           BevelOuter = bvNone
           TabOrder = 0
           object lblCodBarra: TLabel
-            Left = 81
+            Left = 290
             Top = 4
             Width = 70
             Height = 18
@@ -222,8 +222,8 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             ParentFont = False
           end
           object Label7: TLabel
-            Left = 337
-            Top = 4
+            Left = 508
+            Top = 0
             Width = 62
             Height = 18
             Caption = 'Descri'#231#227'o'
@@ -248,8 +248,8 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             ParentFont = False
           end
           object txtIdItemButton: TSpeedButton
-            Left = 229
-            Top = 2
+            Left = 401
+            Top = 0
             Width = 27
             Height = 16
             Visible = False
@@ -267,10 +267,23 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Style = []
             ParentFont = False
           end
+          object Label2: TLabel
+            Left = 171
+            Top = 4
+            Width = 82
+            Height = 18
+            Caption = 'Cor a abater'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
           object txtDescricao: TwwDBEdit
-            Left = 336
+            Left = 508
             Top = 23
-            Width = 580
+            Width = 408
             Height = 24
             TabStop = False
             BorderStyle = bsNone
@@ -284,7 +297,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Style = []
             ParentFont = False
             ReadOnly = True
-            TabOrder = 2
+            TabOrder = 4
             UnboundDataType = wwDefault
             WantReturns = False
             WordWrap = False
@@ -306,15 +319,15 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Style = []
             ParentFont = False
             ReadOnly = True
-            TabOrder = 3
+            TabOrder = 5
             UnboundDataType = wwDefault
             WantReturns = False
             WordWrap = False
           end
           object txtIdItem: TwwDBEdit
-            Left = 77
+            Left = 290
             Top = 22
-            Width = 255
+            Width = 217
             Height = 26
             DataField = 'cod_barra'
             DataSource = dsRomIcf
@@ -324,7 +337,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 1
+            TabOrder = 3
             UnboundDataType = wwDefault
             WantReturns = False
             WordWrap = False
@@ -333,11 +346,11 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             NumbersOnly = True
           end
           object pnlQtde: TPanel
-            Left = 194
-            Top = -6
+            Left = 352
+            Top = -5
             Width = 117
             Height = 54
-            TabOrder = 4
+            TabOrder = 6
             Visible = False
             object Label19: TLabel
               Left = 11
@@ -385,6 +398,35 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             ParentFont = False
             TabOrder = 0
             OnExit = txtPedidoExit
+          end
+          object rgInformaCor: TRadioGroup
+            Left = 79
+            Top = 8
+            Width = 86
+            Height = 41
+            Caption = 'Informa cor ?'
+            Columns = 2
+            Enabled = False
+            Items.Strings = (
+              'N'#227'o'
+              'Sim')
+            TabOrder = 1
+          end
+          object lboxCorAbater: TListBox
+            Left = 171
+            Top = 23
+            Width = 115
+            Height = 24
+            TabStop = False
+            Color = 14342874
+            Enabled = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -13
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            TabOrder = 2
           end
         end
         object btnAddIte: TBitBtn
