@@ -1449,8 +1449,8 @@
             <Form>PCP_FM_M_OPR_ENT</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_CRT.pas">
-            <Form>FAT_FM_M_CXA_NFE_CRT</Form>
+        <DCCReference Include="..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_MDT.pas">
+            <Form>FAT_FM_M_CXA_NFE_MDT</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\enSoftPadrao\Relatorios\Cadastros\CAD_UN_R_FAM.pas">
@@ -1777,6 +1777,10 @@
         </DCCReference>
         <DCCReference Include="..\enSoftPadrao\Cadastros\Consultas\PSQ_UN_X_IBC.pas">
             <Form>PSQ_FM_X_IBC</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_CRT.pas">
+            <Form>FAT_FM_M_CXA_NFE_CRT</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Release">

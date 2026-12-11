@@ -453,7 +453,7 @@ uses
   EST_UN_M_MAL_COF in '..\enSoftPadrao\Movimentacoes\Estoque\EST_UN_M_MAL_COF.pas' {EST_FM_M_MAL_COF},
   PSQ_UN_X_ROM_ETQ in '..\enSoftPadrao\Cadastros\Consultas\PSQ_UN_X_ROM_ETQ.pas' {PSQ_FM_X_ROM_ETQ},
   PCP_UN_M_OPR_ENT in '..\enSoftPadrao\Movimentacoes\PCP\PCP_UN_M_OPR_ENT.pas' {PCP_FM_M_OPR_ENT},
-  FAT_UN_M_CXA_NFE_CRT in '..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_CRT.pas' {FAT_FM_M_CXA_NFE_CRT},
+  FAT_UN_M_CXA_NFE_MDT in '..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_MDT.pas' {FAT_FM_M_CXA_NFE_MDT},
   CAD_UN_R_FAM in '..\enSoftPadrao\Relatorios\Cadastros\CAD_UN_R_FAM.pas' {CAD_FM_R_FAM},
   CTC_RN_C_OCO in '..\enSoftPadrao\Regras\Build\CTC_RN_C_OCO.pas',
   CSU_UN_C_ITE_CMP in '..\enSoftPadrao\Estatistica\CSU_UN_C_ITE_CMP.pas' {CSU_FM_C_ITE_CMP},
@@ -542,7 +542,8 @@ uses
   FAT_UN_M_PED_IPE in '..\enSoftPadrao\Movimentacoes\Comercial\FAT_UN_M_PED_IPE.pas' {FAT_FM_M_PED_IPE},
   CAD_UN_C_IBC in '..\enSoftPadrao\Cadastros\CAD_UN_C_IBC.pas' {CAD_FM_C_IBC},
   CAD_UN_C_CTR in '..\enSoftPadrao\Cadastros\CAD_UN_C_CTR.pas' {CAD_FM_C_CTR},
-  PSQ_UN_X_IBC in '..\enSoftPadrao\Cadastros\Consultas\PSQ_UN_X_IBC.pas' {PSQ_FM_X_IBC};
+  PSQ_UN_X_IBC in '..\enSoftPadrao\Cadastros\Consultas\PSQ_UN_X_IBC.pas' {PSQ_FM_X_IBC},
+  FAT_UN_M_CXA_NFE_CRT in '..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_CRT.pas' {FAT_FM_M_CXA_NFE_CRT};
 
 {$R *.res}
 
@@ -552,7 +553,6 @@ begin
   Application.CreateForm(TSEG_FM_X_SEN, SEG_FM_X_SEN);
   Application.CreateForm(TdmGeral, dmGeral);
   Application.CreateForm(TdmSgq, dmSgq);
-  Application.CreateForm(TPSQ_FM_X_IBC, PSQ_FM_X_IBC);
   if SEG_FM_X_SEN.ShowModal = mrOK then
      begin
        FreeAndNil(SEG_FM_X_SEN);

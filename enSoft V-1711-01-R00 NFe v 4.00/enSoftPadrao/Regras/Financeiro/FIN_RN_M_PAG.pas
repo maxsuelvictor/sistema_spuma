@@ -253,11 +253,13 @@ begin
          begin
            xMensErro:= xMensErro + 'Histórico deve ter no minimo 3 caracteres.'+ #13;
          end;
-     end;
-
-  if (xHistorico<10) then
+     end
+  else
      begin
-       xMensErro:= xMensErro + 'Histórico deve ter no minimo 10 caracteres.'+ #13;
+        if (xHistorico<10) then
+           begin
+             xMensErro:= xMensErro + 'Histórico deve ter no minimo 10 caracteres.'+ #13;
+           end;
      end;
 
   if (dmGeral.FIN_CD_M_PAG.FieldByName('id_local_titulo').AsString=null) or

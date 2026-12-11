@@ -1178,10 +1178,7 @@ begin
         PCP_FM_M_ROM_ICF.rgInformaCor.ItemIndex := 0;
         //PCP_FM_M_ROM_ICF.rgInformaCor.ReadOnly := false;
 
-        PCP_FM_M_ROM_ICF.lboxCorAbater.TabStop    := true;
-        PCP_FM_M_ROM_ICF.lboxCorAbater.color      := clWhite;
-        PCP_FM_M_ROM_ICF.lboxCorAbater.enabled    := true;
-        PCP_FM_M_ROM_ICF.lboxCorAbater.ItemIndex  := 0;
+        PCP_FM_M_ROM_ICF.txtCor.TabStop    := true;
         //PCP_FM_M_ROM_ICF.lboxCorAbater.ReadOnly := false;
         // ----------------------------
 

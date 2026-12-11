@@ -6,7 +6,8 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.Grids,
   vcl.wwdbigrd, vcl.wwdbgrid, Vcl.Buttons, Vcl.Mask, vcl.Wwdbedit,
-  System.IniFiles,Data.DB, winapi.MMSystem, Datasnap.DBClient;
+  System.IniFiles,Data.DB, winapi.MMSystem, Datasnap.DBClient, JvExMask,
+  JvToolEdit;
 
 type
   TPCP_FM_M_ROM_ICF = class(TForm)
@@ -49,8 +50,9 @@ type
     btnRealocarEtiq: TBitBtn;
     BUS_CD_M_ETQ: TClientDataSet;
     rgInformaCor: TRadioGroup;
-    lboxCorAbater: TListBox;
     Label2: TLabel;
+    txtCor: TJvComboEdit;
+    lblCorDesc: TLabel;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure grdItensIButtonClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -67,6 +69,9 @@ type
     procedure Edit1Exit(Sender: TObject);
     procedure txtIdItemEnter(Sender: TObject);
     procedure btnRealocarEtiqClick(Sender: TObject);
+    procedure txtCorButtonClick(Sender: TObject);
+    procedure txtCorExit(Sender: TObject);
+    procedure rgInformaCorClick(Sender: TObject);
   private
     { Private declarations }
      var
@@ -104,13 +109,14 @@ implementation
 
 {$R *.dfm}
 
-uses uDmGeral,enFunc, uProxy, PCP_UN_M_ROM_ICF_REE;
+uses uDmGeral,enFunc, uProxy, PCP_UN_M_ROM_ICF_REE, PSQ_UN_X_COR;
 
 function TPCP_FM_M_ROM_ICF.AtualizarQtdeConferida(incrementar: boolean; id_item,
   id_cor, id_tamanho: integer; nome_ite: String; pedido: Integer): Boolean;
 var
    pedidoNovo: integer;
    pedidoAntigo,cod_barra, int_nomeite: String;
+   IdCorDoCodigoBarra: integer;
 begin
   Result := false;
   if incrementar = true then
@@ -170,7 +176,14 @@ begin
        if dmgeral.PCP_CD_M_ROM_ITE.Locate('ID_ITEM;NOME_ITE',VarArrayOf([id_item,nome_ite]),[]) then
          begin
            try
-              id_cor := x_id_cor_rom_ite;
+              // Maxsuel Victor, 07/12/26
+              if rgInformaCor.ItemIndex = 1 then // Foi informada a cor especifica para ser retirado da QTDE ATENDIDA
+                 begin
+                   IdCorDoCodigoBarra := x_id_cor_rom_ite;
+                   id_cor := StrToInt(txtCor.Text);
+                 end
+              else
+                 id_cor := x_id_cor_rom_ite;
 
               dmgeral.PCP_CD_M_ROM_ITE.Filtered := true;
               dmgeral.PCP_CD_M_ROM_ITE.Filter   := ' ID_ITEM = ' + inttostr(id_item) +
@@ -222,6 +235,8 @@ begin
            // id_cor, id_tamanho e nome_ite igual e alterar o id_pedido para o id_pedido da etiqueta que foi deletada.
            // Lembrando que o sistema irá atrás de uma etiqueta do pedido que o usuário digitou na hora de retirar o produto.
 
+           // Maxsuel Victor, 08/12/2026, essa linha abaixo foi devido o campo INFORMAR COR nessa tela, no momento da retirada.
+           id_cor := IdCorDoCodigoBarra;
 
            // Maxsuel Victor, 28/04/2025, o if abaixo saiu da rotina AtualizarQtdeConferidaPed, e veio para essa.
            if pedido <> dmGeral.PCP_CD_M_ROM_ICF.FieldByName('id_pedido').AsInteger then
@@ -296,6 +311,7 @@ var
    continua: Boolean;
    pedidoNovo: integer;
    pedidoAntigo,cod_barra, int_nomeite: String;
+   IdCorDoCodigoBarra: Integer;
 begin
    Result := false;
 
@@ -415,8 +431,15 @@ begin
                  try
                    // Maxsuel Victor, 23/04/25 - Pega a mesma cor da etiqueta
                       // mais a frente pode ser que mude para a cor do item do pedido que foi retirado.
-                   x_id_cor_rom_ite := id_cor;
 
+                   // Maxsuel Victor, 07/12/26
+                   if rgInformaCor.ItemIndex = 1 then // Foi informada a cor especifica para ser retirado da QTDE ATENDIDA
+                      begin
+                        IdCorDoCodigoBarra := id_cor;
+                        id_cor := StrToInt(txtCor.Text);
+                      end;
+
+                   x_id_cor_rom_ite := id_cor;
 
                    dmgeral.PCP_CD_M_ROM_PED_ITE.Filtered := true;
                    dmgeral.PCP_CD_M_ROM_PED_ITE.Filter   := ' ID_ITEM = ' + inttostr(id_item) +
@@ -512,6 +535,9 @@ begin
                    dmgeral.PCP_CD_M_ROM_PED_ITE.Filtered := false;
                    dmgeral.PCP_CD_M_ROM_PED_ITE.DeleteIndex('IndQtdeConf');
                  end;
+
+                 // Maxsuel Victor, 08/12/26
+                 id_cor := IdCorDoCodigoBarra;
 
                  // Ao retirar um produto (etiqueta) da carga, pode acontecer que essa etiqueta esteja com
                  // código de um outro pedido, daí o sistema tem que pegar uma outra etiqueta da carga, com o mesmo id_item,
@@ -944,27 +970,6 @@ begin
                BUS_CD_M_ETQ.DataRequest(VarArrayOf([0,'-1']));
     // ---------------------------
 
-
-    // Maxsuel Victor, 04/12/2025
-    dmGeral.BUS_CD_C_COR.Close;
-    dmGeral.BUS_CD_C_COR.Data := dmGeral.BUS_CD_C_COR.DataRequest(VarArrayOf([1, '%']));
-
-    if not dmGeral.BUS_CD_C_COR.IsEmpty then
-       begin
-         dmGeral.BUS_CD_C_COR.First;
-         while not dmGeral.BUS_CD_C_COR.eof do
-           begin
-             lboxCorAbater.Items.Add(StrZero(dmGeral.BUS_CD_C_COR.FieldByName('ID_COR').AsFloat,2,0) +
-                                 ' - ' + dmGeral.BUS_CD_C_COR.FieldByName('DESCRICAO').AsString);
-             dmGeral.BUS_CD_C_COR.Next;
-           end;
-         lboxCorAbater.ItemIndex := 0;
-        end;
-    dmGeral.BUS_CD_C_COR.Close;
-
-    // ---------------------------
-
-
     ExibirTotais;
 
     btnAddIteClick(self);
@@ -1118,6 +1123,65 @@ begin
       end;
 end;
 
+procedure TPCP_FM_M_ROM_ICF.rgInformaCorClick(Sender: TObject);
+begin
+  if rgInformaCor.ItemIndex = 0 then
+     begin
+       txtCor.Text := '';
+       txtCor.Color := $00DADADA;
+       txtCor.enabled := false;
+       lblCorDesc.Caption := '';
+     end
+  else
+     begin
+       txtCor.Color := clWhite;
+       txtCor.enabled := true;
+       txtCor.setfocus;
+     end;
+end;
+
+procedure TPCP_FM_M_ROM_ICF.txtCorButtonClick(Sender: TObject);
+begin
+   PSQ_FM_X_COR := TPSQ_FM_X_COR.Create(Self);
+
+   PSQ_FM_X_COR.BUS_CD_C_COR.Close;
+   PSQ_FM_X_COR.BUS_CD_C_COR.Data :=
+         PSQ_FM_X_COR.BUS_CD_C_COR.DataRequest(
+       VarArrayOf([1, '%']));
+   PSQ_FM_X_COR.ShowModal;
+      if not PSQ_FM_X_COR.BUS_CD_C_COR.IsEmpty then
+         begin
+           txtCor.Text := PSQ_FM_X_COR.BUS_CD_C_COR.FieldByName('ID_COR').AsString;
+           lblCorDesc.Caption := PSQ_FM_X_COR.BUS_CD_C_COR.FieldByName('DESCRICAO').AsString;
+         end;
+   PSQ_FM_X_COR.Free;
+end;
+
+procedure TPCP_FM_M_ROM_ICF.txtCorExit(Sender: TObject);
+begin
+  if (trim(txtCor.Text) <> '0') and (trim(txtCor.Text) <> '') then
+      begin
+        dmGeral.BUS_CD_C_COR.Close;
+        dmGeral.BUS_CD_C_COR.Data :=
+          dmGeral.BUS_CD_C_COR.DataRequest(VarArrayOf([0, trim(txtCor.Text)]));
+
+        if not dmGeral.BUS_CD_C_COR.IsEmpty then
+          begin
+            lblCorDesc.Caption := dmGeral.BUS_CD_C_COR.FieldByName('DESCRICAO').AsString;
+          end
+        else
+          begin
+            showMessage('Cor não cadastrada.');
+            txtCor.Text := '';
+          end;
+      end
+  else
+     begin
+       txtCor.Text := '';
+       lblCorDesc.Caption := '';
+     end;
+end;
+
 procedure TPCP_FM_M_ROM_ICF.txtIdItemEnter(Sender: TObject);
 begin
 {  if RetirarItem then
@@ -1143,9 +1207,14 @@ begin
          exit;
        end;
 
+    if txtCor.Focused or rgInformaCor.Focused or (GetFocus = rgInformaCor.Handle)
+       or IsChild(rgInformaCor.Handle, GetFocus) then
+       begin
+         exit;
+       end;
+
     if grdPedIcf.Focused or btnSair.Focused or btnGravar.Focused or
-       grdRomItens.Focused or txtPedido.Focused or btnRealocarEtiq.Focused or
-       lboxCorAbater.Focused or rgInformaCor.Focused then
+       grdRomItens.Focused or txtPedido.Focused or btnRealocarEtiq.Focused then
        begin
          pnlIte.Enabled := false;
          //pnlCorTamanho.Visible := false;
@@ -1684,6 +1753,30 @@ begin
                            btnAddIteClick(self);
                            exit;
                         end;
+
+
+                     if rgInformaCor.ItemIndex = 1 then // Se foi escolhido INFORMAR COR = sim
+                        begin
+                           // Maxsuel Victor, 07/12/2026, esse IF surgiu diante a necessidade de agora poder informar de
+                              // qual item e cor vai querer retirar a qtde conferida
+                           if not dmgeral.PCP_CD_M_ROM_PED_ITE.Locate('ID_ITEM;ID_COR;ID_TAMANHO;INT_NOMEITE;ID_PEDIDO',
+                                      VarArrayOf([dmGeral.PCP_CD_M_ROM_ICF.FieldByName('ID_ITEM').AsString,
+                                                  txtCor.Text,
+                                                  dmGeral.PCP_CD_M_ROM_ICF.FieldByName('ID_TAMANHO').AsString,
+                                                  dmGeral.PCP_CD_M_ROM_ICF.FieldByName('INT_NOMEITE').AsString,
+                                                  pedido]),[]) then
+                              begin
+                                 dmgeral.PCP_CD_M_ROM_ICF.Insert;
+                                 dmGeral.PCP_CD_M_ROM_ICF.FieldByName('cod_barra').AsString := codBarra;
+                                 // Maxsuel Victor, em 03/05/2019
+                                 //Isso quer dizer que estão tentando retirar um item de um pedido, que na verdade, não existe mais
+                                 //desse item, conferência.
+                                 ShowMessage('Não existe conferência para este item e cor no pedido informado.');
+                                 dmgeral.PCP_CD_M_ROM_ICF.cancel;
+                                 btnAddIteClick(self);
+                                 exit;
+                              end;
+                        end;
                   end;
              end;
 
@@ -1722,6 +1815,8 @@ begin
                   begin
                     dmGeral.PCP_CD_M_ROM.edit;
                     dmgeral.PCP_CD_M_ROM_ITE.Locate('id_rom_ite',VarArrayOf([x_id_rom_ite]),[]);
+                    if rgInformaCor.ItemIndex = 1 then
+                       rgInformaCor.ItemIndex := 0; // para retornar para o estado de NÃO INFORMAR A COR.
                     btnAddIteClick(self);
                   end
                else
