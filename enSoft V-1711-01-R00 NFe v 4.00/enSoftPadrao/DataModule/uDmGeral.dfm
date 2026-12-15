@@ -18,14 +18,12 @@
       'Filters={}'
       'DSAuthenticationUser=admin'
       'HostName=localhost')
-    Connected = True
     Left = 49
     Top = 8
     UniqueId = '{9DB98CFE-7809-45C4-AD3A-DA87030605AD}'
   end
   object pcConecao: TDSProviderConnection
     ServerClassName = 'TSM'
-    Connected = True
     SQLConnection = Conexao
     Left = 167
     Top = 8

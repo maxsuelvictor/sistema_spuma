@@ -26,7 +26,6 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Color = 3355443
     ParentBackground = False
     TabOrder = 0
-    ExplicitWidth = 848
     object Label3: TLabel
       Left = 1
       Top = 1
@@ -53,22 +52,20 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 1
-    ExplicitWidth = 848
     object pnlDados: TPanel
       Left = 1
-      Top = 6
+      Top = 14
       Width = 826
       Height = 520
       BevelOuter = bvNone
       TabOrder = 0
-      object Label1: TLabel
+      object lbTitulo: TLabel
         Left = 3
         Top = 3
         Width = 757
         Height = 17
         Alignment = taCenter
         AutoSize = False
-        Caption = 'Notas Fiscais'
         Color = 14342874
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -79,59 +76,119 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
         ParentFont = False
         Transparent = False
       end
+      object Label4: TLabel
+        Left = 16
+        Top = 146
+        Width = 128
+        Height = 13
+        Caption = 'CNPJ do autor do evento :'
+      end
+      object Label5: TLabel
+        Left = 106
+        Top = 92
+        Width = 38
+        Height = 13
+        Caption = 'Chave :'
+      end
+      object Label6: TLabel
+        Left = 84
+        Top = 119
+        Width = 60
+        Height = 13
+        Caption = 'Nro do lote :'
+      end
       object btnCorrecao: TButton
-        Left = 309
-        Top = 202
+        Left = 267
+        Top = 214
         Width = 110
         Height = 30
         Caption = 'Enviar'
-        TabOrder = 1
+        TabOrder = 4
         OnClick = btnCorrecaoClick
       end
       object btnSair: TButton
-        Left = 421
-        Top = 202
+        Left = 383
+        Top = 214
         Width = 110
         Height = 30
         Caption = 'Sair'
         ImageIndex = 4
         ImageMargins.Top = 4
         Images = imgBotoesAtivo
-        TabOrder = 2
+        TabOrder = 5
         OnClick = btnSairClick
       end
       object MemoDados: TMemo
-        Left = 3
-        Top = 360
+        Left = 0
+        Top = 376
         Width = 757
         Height = 144
         TabStop = False
         Align = alCustom
         Color = 13561853
         ReadOnly = True
-        TabOrder = 0
+        TabOrder = 3
       end
-      object Memo1: TMemo
+      object MemoResp: TMemo
         Left = 0
         Top = 250
         Width = 377
-        Height = 104
+        Height = 120
         TabStop = False
         Align = alCustom
         Color = 13561853
         ReadOnly = True
-        TabOrder = 3
+        TabOrder = 6
       end
-      object Memo2: TMemo
+      object memoRespWS: TMemo
         Left = 383
         Top = 250
         Width = 377
-        Height = 104
+        Height = 120
         TabStop = False
         Align = alCustom
         Color = 13561853
         ReadOnly = True
-        TabOrder = 4
+        TabOrder = 7
+      end
+      object txtNroChave: TEdit
+        Left = 150
+        Top = 88
+        Width = 336
+        Height = 21
+        TabOrder = 0
+        OnExit = txtNroChaveExit
+      end
+      object txtNroDoLote: TEdit
+        Left = 150
+        Top = 115
+        Width = 121
+        Height = 21
+        Alignment = taRightJustify
+        TabOrder = 1
+        Text = '1'
+      end
+      object txtCNPJautor: TEdit
+        Left = 150
+        Top = 142
+        Width = 121
+        Height = 21
+        TabOrder = 2
+        Text = '04639580000112'
+      end
+      object WBResposta: TWebBrowser
+        Left = 528
+        Top = 177
+        Width = 232
+        Height = 67
+        TabStop = False
+        TabOrder = 8
+        ControlData = {
+          4C00000060050000C20100000000000000000000000000000000000000000000
+          000000004C000000000000000000000001000000E0D057007335CF11AE690800
+          2B2E126208000000000000004C0000000114020000000000C000000000000046
+          8000000000000000000000000000000000000000000000000000000000000000
+          00000000000000000100000000000000000000000000000000000000}
       end
     end
   end
@@ -185,7 +242,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 675
     Top = 243
     Bitmap = {
-      494C010108003001880118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C0101080030018C0118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000060000000480000000100200000000000006C
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -1090,7 +1147,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 675
     Top = 195
     Bitmap = {
-      494C01010800DC003C0118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010800DC00400118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000060000000480000000100200000000000006C
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -1995,7 +2052,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 675
     Top = 147
     Bitmap = {
-      494C01010800DC002C0118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010800DC00300118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000060000000480000000100200000000000006C
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -2900,7 +2957,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 675
     Top = 99
     Bitmap = {
-      494C01010800A800340118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010800A800380118001800FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000060000000480000000100200000000000006C
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -3805,7 +3862,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 763
     Top = 99
     Bitmap = {
-      494C01011200000184010E000E00FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01011200000188010E000E00FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000038000000460000000100200000000000403D
       0000000000000000000000000000000000000005003C004803DA0024019A000A
       0054000200250000000000000000000000000000000000000000000000000000
@@ -4326,7 +4383,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 763
     Top = 147
     Bitmap = {
-      494C0101060000017C010E000E00FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010600000180010E000E00FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000380000001C00000001002000000000008018
       0000000000000000000000000000000000000704003C603805DA301C039A0E08
       0054020100250000000000000000000000000000000000000000000000000000
@@ -4543,7 +4600,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
     Left = 763
     Top = 195
     Bitmap = {
-      494C0101060000018C010E000E00FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010600000190010E000E00FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000380000001C00000001002000000000008018
       0000000000000000000000000000000000000005003C004803DA0024019A000A
       0054000200250000000000000000000000000000000000000000000000000000
@@ -4760,7 +4817,7 @@ object FAT_FM_M_CXA_NFE_MDT: TFAT_FM_M_CXA_NFE_MDT
   end
   object dsoIte: TwwDataSource
     DataSet = dmGeral.BUS_CD_M_NFE_ITE_CXA
-    Left = 612
-    Top = 263
+    Left = 596
+    Top = 319
   end
 end
