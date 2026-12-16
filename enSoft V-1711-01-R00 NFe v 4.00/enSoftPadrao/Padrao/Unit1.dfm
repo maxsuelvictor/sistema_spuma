@@ -1908,6 +1908,15 @@ object frmNFCe: TfrmNFCe
             WantReturns = False
             WordWrap = False
           end
+          object chkReformaTributaria: TCheckBox
+            Left = 426
+            Top = 56
+            Width = 128
+            Height = 17
+            Caption = 'Usa Reforma tribut'#225'ria'
+            Enabled = False
+            TabOrder = 12
+          end
         end
       end
     end

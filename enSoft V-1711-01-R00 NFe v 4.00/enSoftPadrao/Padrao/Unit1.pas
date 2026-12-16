@@ -236,6 +236,7 @@ type
     txtRelatorioNFCe: TwwDBEdit;
     dsParNfe: TDataSource;
     ACBrNFeDANFCEFR1: TACBrNFeDANFCEFR;
+    chkReformaTributaria: TCheckBox;
     procedure sbtnCaminhoCertClick(Sender: TObject);
     procedure sbtnLogoMarcaClick(Sender: TObject);
     procedure sbtnPathSalvarClick(Sender: TObject);
@@ -312,7 +313,8 @@ implementation
 
 uses
   strutils, math, TypInfo, DateUtils, ufrmStatus, synacode, ACBrNFe.Classes,blcksock,
-  pcnConversaoNFe, ACBrDFeConfiguracoes, pcnAuxiliar, ACBrDFeSSL, pcnNFeRTXT,
+  pcnConversaoNFe, ACBrDFeConfiguracoes, pcnAuxiliar, ACBrDFeSSL,
+  //pcnNFeRTXT,
   FileCtrl, uDmGeral, FAT_RN_M_NFE, uProxy, FAT_RN_M_CXA, enFunc,
   FAT_UN_M_CXA_NFE_FPG;
   //pcnNFe
@@ -2975,6 +2977,12 @@ begin
               Ide.finNFe    := StrToFinNFe(iRet,inttostr(dmGeral.BUS_CD_M_NFE_CXA.FieldByName('nfe_finalidade').AsInteger));
               Ide.tpImp     := tiNFCe;
               Ide.indFinal  := cfConsumidorFinal;
+
+              {
+                valores aceitos pelo campo:
+                pcNao, pcPresencial, pcInternet, pcTeleatendimento, pcEntregaDomicilio,
+                pcPresencialForaEstabelecimento, pcOutros
+              }
               Ide.indPres   := pcPresencial;
 
               // Inserido em 21/07/2022 por Maxsuel Victor
@@ -2985,6 +2993,44 @@ begin
               // Ide.verProc   := CVersaoSistema;
 
 
+              // Reforma Tributária
+              if chkReformaTributaria.ItemIndex = 0 then
+                  begin
+                    // Maxsuel Victor, em 14/12/2026
+                       // somente se indPres = 5 -> Venda presencial em feira ou evento externo, sem endereço informado
+                         //Ide.cMunFGIBS := StrToInt(edtEmitCodCidade.Text);
+
+                    // Preenchimento obrigatório em caso de:
+                    // - Leilão judicial ou licitação promovida pelo poder público (cIndOp=010104)
+                    // - Constatação de irregularidade pela falta de documentação fiscal ou pelo
+                    //   acobertamento por documentação inidônea (cIndOp=010105);
+                    // Observação: Consultar tabela "Código Indicador do Local da Operação"
+
+                       // Ide.cIndOp := '010105';
+
+                    Ide.tpNFDebito := tdNenhum;
+                    Ide.tpNFCredito := tcNenhum;
+
+                    // Ide.gCompraGov.tpEnteGov := tcgEstados;
+                    // Ide.gCompraGov.pRedutor := 5;
+                    // Ide.gCompraGov.tpOperGov := togFornecimento;
+
+                    // gCompraGov pode conter chave(s) de acesso do documento anterior.
+                    // Ide.gCompraGov.refDFeAnt.New;
+                    // Ide.gCompraGov.refDFeAnt[0].refDFEChave := '12345678901234567890123456789012345678901234';
+
+                    // Ide.gCompraGov.refDFeAnt.New;
+                    // Ide.gCompraGov.refDFeAnt[1].refDFEChave := '12345678901234567890123456789012345678904567';
+
+                    //  Informado para abater as parcelas de antecipação de pagamento, conforme Art. 10. § 4º
+                    //  refNFe: Referência uma NF-e (modelo 55) emitida anteriormente, referente a pagamento antecipado
+
+                    {with Ide.gPagAntecipado.refNFe.New do
+                      refDFEChave := '12345678901234567890123456789012345678901234';
+
+                    with Ide.gPagAntecipado.refNFe.New do
+                      refDFEChave := '12345678901234567890123456789012345678904567';}
+                  end;
     {
       Emit.CNPJCPF           := edtEmitCNPJ.Text;
       Emit.IE                := edtEmitIE.Text;
@@ -3011,6 +3057,15 @@ begin
  fim ->     }
 
 
+                // O trSNRegimeRegular é destinado à empresa do Simples Nacional
+                   // que optou pelo recolhimento do IBS e CBS fora do DAS,
+                    // conhecido como Simples Híbrido.
+
+                //if nt2026005 in NTsSelecionadas then
+                  // Emit.tpRegimeIBSCBS := trSNRegimeRegular;
+
+                //if not(nt2026007 in NTsSelecionadas) then
+                //  Emit.IE                := edtEmitIE.Text;
 
                 Emit.CNPJCPF           := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_CNPJ').AsString;
                 Emit.IE                := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_IE').AsString;
@@ -3034,6 +3089,12 @@ begin
                    Emit.CRT               := crtSimplesNacional
                 else
                    Emit.CRT               := crtRegimeNormal;
+
+                // Informar o número do cadastro do emitente na Suframa. Campo obrrigatório
+                // nas operações que se beneficiam de incentivos fiscais existentes nas áreas
+                // sob controle da SUFRAMA com alíquota zero da CBS ref. aos artigos 451 e 466
+                // da LC 214/25
+                  // Emit.ISUFEmit := '123456789';
 
 {uuuuu
       Dest.CNPJCPF           := '90486552349';
@@ -4184,6 +4245,28 @@ begin
                   dmGeral.FIN_CD_M_CXA.FieldByName('DTA_ABERTURA').AsDateTime;
           dmGeral.BUS_CD_M_NFE_CXA.FieldByName('DTA_DOCUMENTO').AsDateTime :=
                   dmGeral.FIN_CD_M_CXA.FieldByName('DTA_ABERTURA').AsDateTime;
+
+          // Maxsuel Victor, 13/12/2025 - Reforma Tributária->  NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS
+            if dmGeral.CAD_CD_C_PAR_CTR.FieldByName('usa_reforma_tributaria').AsBoolean then
+               begin
+                 // 05/05/2026 - Maxsuel Victor, foi adicionado esses dois itens no if abaixo
+                    // 1 – Contratação do Frete por conta do Destinatário (FOB);
+                    // 4 – Transporte Próprio por conta do Destinatário;
+                    // 9 - Sem Frete (Repassa no campo FRE_VALOR=0, e FRE_CUSTO)
+                 if (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('ind_frete').AsInteger <> 1) and
+                    (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('ind_frete').AsInteger <> 4) and
+                    (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('ind_frete').AsInteger <> 9) then
+
+                     dmGeral.BUS_CD_M_NFE_CXA.FieldByName('dta_prev_entrega').AsDateTime :=
+                          dmGeral.BUS_CD_M_NFE_CXA.FieldByName('DTA_EMISSAO').AsDateTime + 3;
+
+                 dmGeral.BUS_CD_M_NFE_CXA.FieldByName('tp_nf_debito').Asinteger := 0; //Nenhum;
+                 dmGeral.BUS_CD_M_NFE_CXA.FieldByName('tp_nf_credito').Asinteger := 0; //Nenhum;
+               end;
+          // -----------------------------------------------------------------------------------------
+
+
+
           dmGeral.BUS_CD_M_NFE_CXA.ApplyUpdates(0);
 
           vAux :=  dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NUMERO').AsString;

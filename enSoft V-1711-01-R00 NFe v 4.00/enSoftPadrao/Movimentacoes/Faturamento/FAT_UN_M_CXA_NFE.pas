@@ -11,7 +11,8 @@ uses
   ACBrNFe,pcnConversao,pnfsConversao, ACBrNFeDANFEClass, ACBrUtil,
   ACBRNFe.XmlWriter,
   //pcnNFeW,
-  pcnNFeRTXT, pcnAuxiliar, ACBrDFeUtil, Math,
+  //pcnNFeRTXT,
+  pcnAuxiliar, ACBrDFeUtil, Math,
   XMLIntf, XMLDoc, ACBrNFeDANFEFR,
 
   Vcl.OleCtrls, SHDocVw, Vcl.ComCtrls, Vcl.Menus, frxExportXLS, frxClass,
@@ -387,6 +388,7 @@ type
     Label24: TLabel;
     chkReformaTributaria: TCheckBox;
     btnDispSefaz: TButton;
+    btnManifDescDesconh: TButton;
     procedure btnImprimeNFEClick(Sender: TObject);
     procedure btnNotaFiscalClick(Sender: TObject);
     procedure btnVerificaServicoClick(Sender: TObject);
@@ -452,6 +454,7 @@ type
     procedure miFaturaSemPedidoClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure btnDispSefazClick(Sender: TObject);
+    procedure btnManifDescDesconhClick(Sender: TObject);
   private
     { Private declarations }
     procedure LoadXML(RetWS: String; MyWebBrowser: TWebBrowser);
@@ -490,7 +493,8 @@ uses FileCtrl, ufrmStatus, ACBrNFeNotasFiscais, DateUtils,uDmGeral,enFunc,
   FIN_RN_M_BOL, CAD_UN_C_CTC, PSQ_UN_X_CTC, CAD_UN_R_E01, FAT_UN_M_CXA_NFE_FPG,
   FAT_RN_M_NFE, FAT_UN_M_CXA_NFE_MAQ, Unit1,ACBrDFeSSL, FAT_UN_M_CXA_NFE_NCF,
   FAT_UN_M_LIB, FAT_UN_M_CXA_NFE_IMP, FAT_UN_M_CXA_NFE_CAN,
-  FAT_UN_M_CXA_NFE_CRT, uNfse, ACBrNFe.Classes, ACBrDFe.Conversao, pcnConversaoNFe;
+  FAT_UN_M_CXA_NFE_CRT, uNfse, ACBrNFe.Classes, ACBrDFe.Conversao, pcnConversaoNFe,
+  FAT_UN_M_CXA_NFE_MDT;
   //pcnNFe
 
 const
@@ -533,6 +537,15 @@ begin
 
   FindClose(F);
 
+end;
+
+procedure TFAT_FM_M_CXA_NFE.btnManifDescDesconhClick(Sender: TObject);
+begin
+
+   FAT_FM_M_CXA_NFE_MDT := TFAT_FM_M_CXA_NFE_MDT.Create(Self);
+   FAT_FM_M_CXA_NFE_MDT.Nfe := Nfe;
+   FAT_FM_M_CXA_NFE_MDT.ShowModal;
+   FAT_FM_M_CXA_NFE_MDT.Free;
 end;
 
 procedure TFAT_FM_M_CXA_NFE.AtuGridNota;
@@ -3481,7 +3494,10 @@ begin
             Recibo     := NFe.WebServices.Enviar.Recibo;
             Protocolo  := NFe.WebServices.Enviar.Protocolo;
 
-            chave      := NFe.NotasFiscais[0].NFe.procNFe.chNFe;
+            // Maxsuel Victor, 15/12/2026
+              // chave      := NFe.NotasFiscais[0].NFe.procNFe.chNFe;
+
+            chave      := NFe.NotasFiscais[0].NFe.procNFe.chDFe;
 
             // 02/09/2025 Maxsuel Victor... esse if é pra testar se
                // realmente o nro do RECIBO está retornando da sefaz.
