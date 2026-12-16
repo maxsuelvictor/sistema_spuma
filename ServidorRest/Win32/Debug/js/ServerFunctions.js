@@ -1,6 +1,6 @@
 ﻿// 
 // Created by the DataSnap proxy generator.
-// 18/04/2026 18:35:57
+// 26/11/2026 10:46:36
 // 
 
 function DSAdmin(connectionInfo)
@@ -723,6 +723,76 @@ function TServidorMetodos(connectionInfo)
   };
 
   /*
+   * @param Valor [in] - Type on server: string
+   * @return result - Type on server: string
+   */
+  this.LimparTextoJson = function(Valor) {
+    var returnObject = this.executor.executeMethod('LimparTextoJson', "GET", [Valor], arguments[1], true, arguments[2], arguments[3]);
+    if (arguments[1] == null) {
+      if (returnObject != null && returnObject.result != null && isArray(returnObject.result)) {
+        var resultArray = returnObject.result;
+        var resultObject = new Object();
+        resultObject.Valor = Valor;
+        resultObject.result = resultArray[0];
+        return resultObject;
+      }
+      return returnObject;
+    }
+  };
+
+  this.LimparTextoJson_URL = function(Valor) {
+    return this.executor.getMethodURL("LimparTextoJson", "GET", [Valor], arguments[1])[0];
+  };
+
+  /*
+   * @return result - Type on server: TStream
+   */
+  this.BuscarEmpresa = function() {
+    var returnObject = this.executor.executeMethod('BuscarEmpresa', "GET", [], arguments[0], true, arguments[1], arguments[2]);
+    if (arguments[0] == null) {
+      if (returnObject != null && returnObject.result != null && isArray(returnObject.result)) {
+        var resultArray = returnObject.result;
+        var resultObject = new Object();
+        resultObject.result = resultArray[0];
+        if (returnObject.cacheId != null && returnObject.cmdIndex != null) {
+          resultObject._cacheId = returnObject.cacheId;
+          resultObject._cmdIndex = returnObject.cmdIndex;
+        }
+        return resultObject;
+      }
+      return returnObject;
+    }
+  };
+
+  this.BuscarEmpresa_URL = function() {
+    return this.executor.getMethodURL("BuscarEmpresa", "GET", [], arguments[0])[0];
+  };
+
+  /*
+   * @return result - Type on server: TJSONObject
+   */
+  this.StatusConexaoServidor = function() {
+    var returnObject = this.executor.executeMethod('StatusConexaoServidor', "GET", [], arguments[0], true, arguments[1], arguments[2]);
+    if (arguments[0] == null) {
+      if (returnObject != null && returnObject.result != null && isArray(returnObject.result)) {
+        var resultArray = returnObject.result;
+        var resultObject = new Object();
+        resultObject.result = resultArray[0];
+        if (returnObject.cacheId != null && returnObject.cmdIndex != null) {
+          resultObject._cacheId = returnObject.cacheId;
+          resultObject._cmdIndex = returnObject.cmdIndex;
+        }
+        return resultObject;
+      }
+      return returnObject;
+    }
+  };
+
+  this.StatusConexaoServidor_URL = function() {
+    return this.executor.getMethodURL("StatusConexaoServidor", "GET", [], arguments[0])[0];
+  };
+
+  /*
    * @return result - Type on server: TStream
    */
   this.BuscarCores = function() {
@@ -915,6 +985,30 @@ function TServidorMetodos(connectionInfo)
   };
 
   /*
+   * @return result - Type on server: TStream
+   */
+  this.BuscarConsultarPedidos = function() {
+    var returnObject = this.executor.executeMethod('BuscarConsultarPedidos', "GET", [], arguments[0], true, arguments[1], arguments[2]);
+    if (arguments[0] == null) {
+      if (returnObject != null && returnObject.result != null && isArray(returnObject.result)) {
+        var resultArray = returnObject.result;
+        var resultObject = new Object();
+        resultObject.result = resultArray[0];
+        if (returnObject.cacheId != null && returnObject.cmdIndex != null) {
+          resultObject._cacheId = returnObject.cacheId;
+          resultObject._cmdIndex = returnObject.cmdIndex;
+        }
+        return resultObject;
+      }
+      return returnObject;
+    }
+  };
+
+  this.BuscarConsultarPedidos_URL = function() {
+    return this.executor.getMethodURL("BuscarConsultarPedidos", "GET", [], arguments[0])[0];
+  };
+
+  /*
    * @param Dados [in] - Type on server: TJSONArray
    * @return result - Type on server: TJSONObject
    */
@@ -960,7 +1054,7 @@ function TServidorMetodos(connectionInfo)
 
   /*
    * @param AJSON [in] - Type on server: TJSONValue
-   * @return result - Type on server: string
+   * @return result - Type on server: TJSONObject
    */
   this.updateReceberClientesPorVendedor = function(AJSON) {
     var returnObject = this.executor.executeMethod('ReceberClientesPorVendedor', "POST", [AJSON], arguments[1], true, arguments[2], arguments[3]);
@@ -970,6 +1064,10 @@ function TServidorMetodos(connectionInfo)
         var resultObject = new Object();
         resultObject.AJSON = AJSON;
         resultObject.result = resultArray[0];
+        if (returnObject.cacheId != null && returnObject.cmdIndex != null) {
+          resultObject._cacheId = returnObject.cacheId;
+          resultObject._cmdIndex = returnObject.cmdIndex;
+        }
         return resultObject;
       }
       return returnObject;
@@ -997,6 +1095,6 @@ function TServidorMetodos(connectionInfo)
 
 var JSProxyClassList = {
   "DSAdmin": ["GetPlatformName","ClearResources","FindPackages","FindClasses","FindMethods","CreateServerClasses","DropServerClasses","CreateServerMethods","DropServerMethods","GetServerClasses","ListClasses","DescribeClass","ListMethods","DescribeMethod","GetServerMethods","GetServerMethodParameters","GetDatabaseConnectionProperties","GetDSServerName","ConsumeClientChannel","ConsumeClientChannelTimeout","CloseClientChannel","RegisterClientCallbackServer","UnregisterClientCallback","BroadcastToChannel","BroadcastObjectToChannel","NotifyCallback","NotifyObject"],
-  "TServidorMetodos": ["DataModuleCreate","EchoString","ReverseString","GetInfoConexao","GerarSqlTxt","ConexaoOK","BuscarCores","BuscarRegioes","BuscarGrupoEstoque","BuscarGrupoEstoqueCor","BuscarCidades","BuscarClientesPorVendedor","BuscarItens","BuscarPedidosRelatorio","updateEnviarCores","updateEnviarRegioes","updateReceberClientesPorVendedor","updateReceberPedidos"]
+  "TServidorMetodos": ["DataModuleCreate","EchoString","ReverseString","GetInfoConexao","GerarSqlTxt","ConexaoOK","LimparTextoJson","BuscarEmpresa","StatusConexaoServidor","BuscarCores","BuscarRegioes","BuscarGrupoEstoque","BuscarGrupoEstoqueCor","BuscarCidades","BuscarClientesPorVendedor","BuscarItens","BuscarPedidosRelatorio","BuscarConsultarPedidos","updateEnviarCores","updateEnviarRegioes","updateReceberClientesPorVendedor","updateReceberPedidos"]
 };
 

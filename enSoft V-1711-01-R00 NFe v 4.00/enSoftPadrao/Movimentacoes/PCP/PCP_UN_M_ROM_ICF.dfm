@@ -73,7 +73,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
           40)
         object btnGravar: TButton
           AlignWithMargins = True
-          Left = 622
+          Left = 594
           Top = 4
           Width = 103
           Height = 0
@@ -91,7 +91,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
         end
         object btnSair: TButton
           AlignWithMargins = True
-          Left = 726
+          Left = 698
           Top = 4
           Width = 105
           Height = 0
@@ -209,7 +209,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
           BevelOuter = bvNone
           TabOrder = 0
           object lblCodBarra: TLabel
-            Left = 81
+            Left = 335
             Top = 4
             Width = 70
             Height = 18
@@ -222,8 +222,8 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             ParentFont = False
           end
           object Label7: TLabel
-            Left = 337
-            Top = 4
+            Left = 528
+            Top = 0
             Width = 62
             Height = 18
             Caption = 'Descri'#231#227'o'
@@ -248,8 +248,8 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             ParentFont = False
           end
           object txtIdItemButton: TSpeedButton
-            Left = 229
-            Top = 2
+            Left = 401
+            Top = 0
             Width = 27
             Height = 16
             Visible = False
@@ -267,10 +267,39 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Style = []
             ParentFont = False
           end
+          object Label2: TLabel
+            Left = 167
+            Top = 4
+            Width = 82
+            Height = 18
+            Caption = 'Cor a abater'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lblCorDesc: TLabel
+            Left = 223
+            Top = 24
+            Width = 109
+            Height = 24
+            AutoSize = False
+            Color = 14342874
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentColor = False
+            ParentFont = False
+            Transparent = False
+          end
           object txtDescricao: TwwDBEdit
-            Left = 336
+            Left = 528
             Top = 23
-            Width = 580
+            Width = 388
             Height = 24
             TabStop = False
             BorderStyle = bsNone
@@ -284,7 +313,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Style = []
             ParentFont = False
             ReadOnly = True
-            TabOrder = 2
+            TabOrder = 4
             UnboundDataType = wwDefault
             WantReturns = False
             WordWrap = False
@@ -306,15 +335,15 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Style = []
             ParentFont = False
             ReadOnly = True
-            TabOrder = 3
+            TabOrder = 5
             UnboundDataType = wwDefault
             WantReturns = False
             WordWrap = False
           end
           object txtIdItem: TwwDBEdit
-            Left = 77
+            Left = 335
             Top = 22
-            Width = 255
+            Width = 191
             Height = 26
             DataField = 'cod_barra'
             DataSource = dsRomIcf
@@ -324,7 +353,7 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 1
+            TabOrder = 3
             UnboundDataType = wwDefault
             WantReturns = False
             WordWrap = False
@@ -333,11 +362,11 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             NumbersOnly = True
           end
           object pnlQtde: TPanel
-            Left = 194
-            Top = -6
+            Left = 397
+            Top = -5
             Width = 117
             Height = 54
-            TabOrder = 4
+            TabOrder = 6
             Visible = False
             object Label19: TLabel
               Left = 11
@@ -385,6 +414,68 @@ object PCP_FM_M_ROM_ICF: TPCP_FM_M_ROM_ICF
             ParentFont = False
             TabOrder = 0
             OnExit = txtPedidoExit
+          end
+          object rgInformaCor: TRadioGroup
+            Left = 77
+            Top = 8
+            Width = 86
+            Height = 42
+            Caption = 'Informa cor ?'
+            Columns = 2
+            Enabled = False
+            Items.Strings = (
+              'N'#227'o'
+              'Sim')
+            TabOrder = 1
+            OnClick = rgInformaCorClick
+          end
+          object txtCor: TJvComboEdit
+            Left = 167
+            Top = 23
+            Width = 54
+            Height = 26
+            TabStop = False
+            ClickKey = 114
+            Color = 14342874
+            Enabled = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              1800000000000003000000000000000000000000000000000000FFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0066B6DB903AFFFFFFFFFFFFFFFFFFFF
+              FFFFDBFFFF003A900000000000003A0000FFDB90FFFFFFFFFFFFFFFFFFFFFFFF
+              0066B6DB903AFFFFFFFFFFFFFFFFFFFFFFFF90DBFFB6663AFFFFFFFFFFFF3A90
+              DB660000FFFFB6FFFFFFFFFFFFFFFFFF0066B6DB903AFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFF90DBFF3A003AFFDB90FFFFFFFFFFFFFFFFFF
+              0066B6DB903AFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF3A90
+              DB660000FFFFB6FFFFFFFFFFFFFFFFFF0066B6000000000000000000660000FF
+              FFB6FFFFFF66B6FF000000000000B66600FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              0066B6DB903AFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB6FFFF0000
+              66DB903AFFFFFFFFFFFFFFFFFFFFFFFF0066B6DB903AFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFF3A90DB903A00FFFFDBFFFFFFFFFFFFFFFFFF
+              0066B6DB903AFFFFFFFFFFFFFFFFFFFFFFFFB6FFFF903A66FFFFDBFFFFFF0066
+              B6B66600FFFFFFFFFFFFFFFFFFFFFFFF0066B6000000000000000000000000FF
+              B666FFFFFF3A90DB000000000000660000FFFFB6FFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+            ParentFont = False
+            TabOrder = 2
+            Text = ''
+            OnButtonClick = txtCorButtonClick
+            OnExit = txtCorExit
+            NumbersOnly = True
           end
         end
         object btnAddIte: TBitBtn

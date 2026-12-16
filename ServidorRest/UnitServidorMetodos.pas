@@ -2293,8 +2293,8 @@ begin
           FAT_CD_M_PED.FieldByName('pcp_obs').AsString             := PedidoObj.GetValue<string>('obs_producao');
 
           FAT_CD_M_PED.FieldByName('id_vendedor').AsString         := PedidoObj.GetValue<string>('id_funcionario');
-          FAT_CD_M_PED.FieldByName('id_atendente').AsString        := PedidoObj.GetValue<string>('id_funcionario');
-          FAT_CD_M_PED.FieldByName('id_responsavel').AsString      := PedidoObj.GetValue<string>('id_funcionario');
+          FAT_CD_M_PED.FieldByName('id_atendente').AsString        := PedidoObj.GetValue<string>('id_atendente');
+          FAT_CD_M_PED.FieldByName('id_responsavel').AsString      := PedidoObj.GetValue<string>('id_atendente');
 
 
           FAT_CD_M_PED.FieldByName('vlr_desconto').AsCurrency      := PedidoObj.GetValue<Double>('vlr_desconto');
