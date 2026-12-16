@@ -107,7 +107,8 @@ implementation
 {$R *.dfm}
 
 uses FAT_UN_M_MDF_STA, uDmGeral, enFunc, uProxy, uDmSgq, blcksock,enConstantes,
-  FAT_UN_M_ROM, ACBrMDFe.Classes;
+  FAT_UN_M_ROM, ACBrMDFe.Classes,
+  ACBrMDFe.Conversao;
 
 procedure TFAT_FM_M_MDF.MDFEStatusChange(Sender: TObject);
 begin

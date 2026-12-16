@@ -313,7 +313,7 @@ implementation
 
 uses
   strutils, math, TypInfo, DateUtils, ufrmStatus, synacode, ACBrNFe.Classes,blcksock,
-  pcnConversaoNFe, ACBrDFeConfiguracoes, pcnAuxiliar, ACBrDFeSSL,
+  pcnConversaoNFe, ACBrDFeConfiguracoes, pcnAuxiliar, ACBrDFeSSL,ACBrDFe.Conversao,
   //pcnNFeRTXT,
   FileCtrl, uDmGeral, FAT_RN_M_NFE, uProxy, FAT_RN_M_CXA, enFunc,
   FAT_UN_M_CXA_NFE_FPG;
@@ -419,6 +419,7 @@ Var IniFile  : String ;
     Ok : Boolean;
     StreamMemo : TMemoryStream;
 begin
+
   IniFile :=  ChangeFileExt(Application.ExeName,'emp'+dmGeral.CAD_CD_C_PAR.FieldByName('ID_EMPRESA').Text+'.ini') ;
 
   Ini := TIniFile.Create( IniFile );
@@ -591,12 +592,21 @@ begin
 
       rgTipoDanfe.ItemIndex     := Ini.ReadInteger( 'DANFE','Tipo'       ,0) ;
       edtLogoMarca.Text         := Ini.ReadString( 'DANFE','LogoMarca'   ,'') ;
+
+
+      // IdCSRT e CSRT do Responsável Técnico, no momento só a SEFAZ-PR esta exigindo
+         // ACBrNFe1.Configuracoes.RespTec.idCSRT := StrToIntDef(edtIdCSRT.Text, 0);
+         // ACBrNFe1.Configuracoes.RespTec.CSRT := edtCSRT.Text;
+
       if ACBrNFe1.DANFE <> nil then
-       begin
-         ACBrNFe1.DANFE.TipoDANFE  := StrToTpImp(OK,IntToStr(rgTipoDanfe.ItemIndex+1));
-         //ACBrNFe1.DANFE.Logo       := edtLogoMarca.Text;
-         ACBrNFe1.DANFE.Logo       := ExtractFilePath(Application.ExeName)+dmGeral.CAD_CD_C_PAR_NFE.FieldByName('path_logo').AsString;
-       end;
+         begin
+           //ACBrNFe1.DANFE.TipoDANFE  := StrToTpImp(OK,IntToStr(rgTipoDanfe.ItemIndex+1));
+
+           ACBrNFe1.DANFE.TipoDANFE := tiRetrato;
+
+           //ACBrNFe1.DANFE.Logo       := edtLogoMarca.Text;
+           ACBrNFe1.DANFE.Logo       := ExtractFilePath(Application.ExeName)+dmGeral.CAD_CD_C_PAR_NFE.FieldByName('path_logo').AsString;
+         end;
   finally
      Ini.Free ;
   end;
@@ -1736,12 +1746,12 @@ begin
 end;
 
 procedure TfrmNFCe.btnImportarXMLClick(Sender: TObject);
-var
-  i, j, k, n  : integer;
-  Nota, Node, NodePai, NodeItem: TTreeNode;
-  NFeRTXT: TNFeRTXT;
+//var
+//  i, j, k, n  : integer;
+//  Nota, Node, NodePai, NodeItem: TTreeNode;
+//  NFeRTXT: TNFeRTXT;
 begin
-  OpenDialog1.FileName  :=  '';
+ { OpenDialog1.FileName  :=  '';
   OpenDialog1.Title := 'Selecione a NFE';
   OpenDialog1.DefaultExt := '*-nfe.XML';
   OpenDialog1.Filter := 'Arquivos NFE (*-nfe.XML)|*-nfe.XML|Arquivos XML (*.XML)|*.XML|Arquivos TXT (*.TXT)|*.TXT|Todos os Arquivos (*.*)|*.*';
@@ -1892,7 +1902,7 @@ begin
        trvwNFe.Items.AddChild(Node,'UF='      +Dest.EnderDest.UF );
        trvwNFe.Items.AddChild(Node,'cPais='   +IntToStr(Dest.EnderDest.cPais));
        trvwNFe.Items.AddChild(Node,'xPais='   +Dest.EnderDest.xPais);
-
+}
        {if Retirada.CNPJ <> '' then
         begin
           Node := trvwNFe.Items.AddChild(Nota,'Retirada');
@@ -1919,7 +1929,7 @@ begin
           trvwNFe.Items.AddChild(Node,'UF='      +Entrega.UF);
         end;}
 
-       for I := 0 to Det.Count-1 do
+  {     for I := 0 to Det.Count-1 do
         begin
           with Det.Items[I] do
            begin
@@ -2393,7 +2403,7 @@ begin
        pgRespostas.ActivePageIndex := 3;
      end;
 
-  end;
+  end;             }
 end;
 
 procedure TfrmNFCe.lblMouseEnter(Sender: TObject);
@@ -2994,7 +3004,7 @@ begin
 
 
               // Reforma Tributária
-              if chkReformaTributaria.ItemIndex = 0 then
+              if chkReformaTributaria.Checked then
                   begin
                     // Maxsuel Victor, em 14/12/2026
                        // somente se indPres = 5 -> Venda presencial em feira ou evento externo, sem endereço informado
@@ -3008,8 +3018,9 @@ begin
 
                        // Ide.cIndOp := '010105';
 
-                    Ide.tpNFDebito := tdNenhum;
-                    Ide.tpNFCredito := tcNenhum;
+                      Ide.tpNFDebito := tdNenhum;
+                      Ide.tpNFCredito := tcNenhum;
+
 
                     // Ide.gCompraGov.tpEnteGov := tcgEstados;
                     // Ide.gCompraGov.pRedutor := 5;
@@ -3287,12 +3298,16 @@ begin
                             with ICMS do
                              begin
                                //CST          := cst00;              // ver com Mariel
-
                                if Emit.CRT in [crtSimplesExcessoReceita, crtRegimeNormal] then
-                                  CST := StrToCSTICMS(iRet, dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString)
+                                  // Maxsuel Victor, 16/12/2026
+                                  // CST := StrToCSTICMS(iRet, dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString)
+                                  CST := StrToCSTICMS(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString)
                                else
                                   begin
-                                     CSOSN := StrToCSOSNIcms(iRet, dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString);
+                                     // Maxsuel Victor, 16/12/2026
+                                     // CSOSN := StrToCSOSNIcms(iRet, dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString);
+
+                                     CSOSN := StrToCSOSNIcms(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString);
                                      lbCSOSN.Caption := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_icm').AsString;
                                   end;
                                   //CSOSN := csosn102;
@@ -3359,7 +3374,9 @@ begin
 
                               with PIS do
                                begin
-                                 CST      :=StrToCSTPIS( iRet,dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_pis').AsString);
+                                 // Maxsuel Victor, 16/12/2026
+                                 // CST      :=StrToCSTPIS( iRet,dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_pis').AsString);
+                                 CST      :=StrToCSTPIS(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_pis').AsString);
                                  PIS.vBC  := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('pis_base').AsCurrency;
                                  PIS.pPIS := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('pis_aliquota').AsFloat;
                                  PIS.vPIS := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('pis_valor').AsCurrency;
@@ -3373,7 +3390,9 @@ begin
 
                               with COFINS do
                                begin
-                                 CST            := StrToCSTCOFINS( iRet,dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_cof').AsString);;
+                                 // Maxsuel Victor, 16/12/2026
+                                 //CST            := StrToCSTCOFINS( iRet,dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_cof').AsString);;
+                                 CST            := StrToCSTCOFINS(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('id_st_cof').AsString);
                                  COFINS.vBC     := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('cof_base').AsCurrency;
                                  COFINS.pCOFINS := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('cof_aliquota').AsFloat;
                                  COFINS.vCOFINS := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('cof_valor').AsCurrency;
@@ -4363,7 +4382,7 @@ begin
 
                 MemoDados.Lines.Add('');
                 MemoDados.Lines.Add('Envio NFCe');
-                MemoDados.Lines.Add('Chave: ' + ACBrNFe1.NotasFiscais[0].NFe.procNFe.chNFe);
+                MemoDados.Lines.Add('Chave: ' + ACBrNFe1.NotasFiscais[0].NFe.procNFe.chDFe);
                 MemoDados.Lines.Add('tpAmb: ' + TpAmbToStr(ACBrNFe1.WebServices.Enviar.TpAmb));
                 MemoDados.Lines.Add('verAplic: ' + ACBrNFe1.WebServices.Enviar.verAplic);
                 MemoDados.Lines.Add('cStat: ' + IntToStr(ACBrNFe1.WebServices.Enviar.cStat));
@@ -4371,9 +4390,6 @@ begin
                 MemoDados.Lines.Add('xMotivo: ' + ACBrNFe1.WebServices.Enviar.xMotivo);
                 MemoDados.Lines.Add('Recibo: '+ ACBrNFe1.WebServices.Enviar.Recibo);
                 MemoDados.Lines.Add('Protocolo: ' + ACBrNFe1.WebServices.Enviar.Protocolo);
-
-
-
              end;
 
           dmGeral.BUS_CD_M_NFE_CXA.Edit;

@@ -194,6 +194,10 @@ object FAT_FM_M_MDF: TFAT_FM_M_MDF
       TabOrder = 8
       object TabSheet5: TTabSheet
         Caption = 'Respostas'
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object MemoResp: TMemo
           Left = 0
           Top = 0

@@ -494,7 +494,7 @@ uses FileCtrl, ufrmStatus, ACBrNFeNotasFiscais, DateUtils,uDmGeral,enFunc,
   FAT_RN_M_NFE, FAT_UN_M_CXA_NFE_MAQ, Unit1,ACBrDFeSSL, FAT_UN_M_CXA_NFE_NCF,
   FAT_UN_M_LIB, FAT_UN_M_CXA_NFE_IMP, FAT_UN_M_CXA_NFE_CAN,
   FAT_UN_M_CXA_NFE_CRT, uNfse, ACBrNFe.Classes, ACBrDFe.Conversao, pcnConversaoNFe,
-  FAT_UN_M_CXA_NFE_MDT;
+  ACBrNFe.Conversao, FAT_UN_M_CXA_NFE_MDT;
   //pcnNFe
 
 const
@@ -5748,7 +5748,17 @@ begin
 
 
      //## (pcNao, pcPresencial, pcInternet, pcTeleatendimento, pcEntregaDomicilio, pcOutros)
-     Ide.indPres  :=pcNao;
+     {
+        pcNao	0	Não se aplica	NF-e complementar ou de ajuste
+        pcPresencial	1	Operação presencial	Cliente realiza a compra na loja
+        pcInternet	2	Operação não presencial pela internet	Venda pelo site
+        pcTeleatendimento	3	Operação não presencial por telefone	Pedido realizado por ligação
+        pcEntregaDomicilio	4	Operação não presencial com entrega a domicílio	NFC-e com entrega ao cliente
+        pcOutros	9	Outras operações não presenciais	Venda por outro meio não presencial
+      }
+
+     // Maxsuel Victor, 16/12/2026
+     Ide.indPres := pcEntregaDomicilio;
 
      if dmGeral.BUS_CD_M_NFE_CXA.FieldByName('UF_EMPRESA').AsString <> dmGeral.BUS_CD_M_NFE_CXA.FieldByName('UF_EMITENTE').AsString Then
         begin
@@ -5792,7 +5802,9 @@ begin
              (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('ind_frete').AsInteger <> 9) then
              Ide.dPrevEntrega := dmGeral.BUS_CD_M_NFE_CXA.FieldByName('dta_prev_entrega').AsDateTime;
 
-          //Ide.cMunFGIBS := StrToInt(edtEmitCodCidade.Text);
+          // No seu ERP: para vendas normais de colchões realizadas na fábrica,
+             // pela internet ou por telefone, não precisa preencher Ide.cMunFGIBS.
+          // Ide.cMunFGIBS := StrToInt(edtEmitCodCidade.Text);
 
               //Ide.tpNFDebito  := tdNenhum;
               //Ide.tpNFCredito := tcNenhum;
@@ -5818,6 +5830,7 @@ begin
                refNFe := '12345678901234567890123456789012345678904567';}
 
          end;
+
 
 
      if ((dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_FINALIDADE').AsInteger = 2) or
@@ -5914,6 +5927,9 @@ begin
            dmGeral.BUS_CD_M_NFE_2.Close;
         end;
 
+      // Nota técnica: nt2026005
+      Emit.tpRegimeIBSCBS := trSNRegimeRegular;
+
       Emit.CNPJCPF           := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_CNPJ').AsString;
       Emit.IE                := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_IE').AsString;
       Emit.xNome             := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_RAZAO').AsString;
@@ -5947,6 +5963,12 @@ begin
          Emit.CRT               := crtSimplesNacional
       else
          Emit.CRT               := crtRegimeNormal;
+
+      // Informar o número do cadastro do emitente na Suframa. Campo obrrigatório
+      // nas operações que se beneficiam de incentivos fiscais existentes nas áreas
+      // sob controle da SUFRAMA com alíquota zero da CBS ref. aos artigos 451 e 466
+      // da LC 214/25
+         // Emit.ISUFEmit := '123456789';
 
       Dest.CNPJCPF           := dmGeral.BUS_CD_M_NFE_CXA.FieldByName('int_cnpjcpf').AsString;
       // Dest.IE mais abaixo
@@ -6313,7 +6335,10 @@ begin
             if chkReformaTributaria.Checked then
                begin
                  // Indicador de fornecimento de bem móvel usado
-                 Prod.indBemMovelUsado := tieNenhum;
+                 // Maxsuel Victor, 16/12/2026
+                 // Prod.indBemMovelUsado := tieNenhum;
+
+                 Prod.indBemMovelUsado := ibmuNenhum;
 
                  // Valor total do Item, correspondente à sua participação no total da nota.
                  // A soma dos itens deverá corresponder ao total da nota.
