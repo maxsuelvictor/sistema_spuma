@@ -5927,8 +5927,8 @@ begin
            dmGeral.BUS_CD_M_NFE_2.Close;
         end;
 
-      // Nota técnica: nt2026005
-      Emit.tpRegimeIBSCBS := trSNRegimeRegular;
+      // Nota técnica: nt2026005 // Opção para Simples Nacional
+         // Emit.tpRegimeIBSCBS := trNenhum;
 
       Emit.CNPJCPF           := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_CNPJ').AsString;
       Emit.IE                := dmGeral.CAD_CD_C_PAR.FieldByName('EMP_IE').AsString;
@@ -6212,7 +6212,10 @@ begin
              Prod.vUnCom   := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('vlr_unitario').AsVariant;
              Prod.vProd    := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('vlr_mercadoria').AsCurrency;
 
-
+             // Maxsuel Victor,  17/12/2026
+             // nt2026008 para quando funcionar:
+             {Produto.Prod.vUnComLiq := 100;
+              Produto.Prod.vProdLiq := 100;}
 
              Prod.uTrib     := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('int_und_venda').AsString;
              Prod.qTrib     := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('Qtde').AsFloat;
@@ -6353,10 +6356,24 @@ begin
 
             with Imposto do
               begin
+
+
+
+
                 // lei da transparencia nos impostos
                 vTotTrib := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('tri_valor').AsCurrency;
                 with ICMS do
                  begin
+
+                   // Maxsuel Victor, 17/12/2026 só vai ser usado quando valer essa nota técnica
+                   { if nt2026008 in NTsSelecionadas then
+                      begin
+                        CST := cstICMSPrevisto;
+                        vICMSPrevisto := 18;
+                      end
+                      }
+
+
                    // Por Maxsuel Victor, 09/12/2025 - Reforma Tributária->  NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS
                       // A função de busca do ICMS ou CSOSN foi atualizada pelo acbr
                    if Emit.CRT=crtRegimeNormal then
