@@ -6212,10 +6212,14 @@ begin
              Prod.vUnCom   := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('vlr_unitario').AsVariant;
              Prod.vProd    := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('vlr_mercadoria').AsCurrency;
 
+             // Maxsuel Victor, 18/12/2026
+                // if nt2026005 in NTsSelecionadas then
+                //    Produto.Prod.cAtivSN := caVendaMercadorias;
+
              // Maxsuel Victor,  17/12/2026
-             // nt2026008 para quando funcionar:
-             {Produto.Prod.vUnComLiq := 100;
-              Produto.Prod.vProdLiq := 100;}
+               // nt2026008 para quando funcionar:
+                 {Produto.Prod.vUnComLiq := 100;
+                   Produto.Prod.vProdLiq := 100;}
 
              Prod.uTrib     := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('int_und_venda').AsString;
              Prod.qTrib     := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('Qtde').AsFloat;
@@ -6349,16 +6353,17 @@ begin
                        // vItem := 100;
 
                  // Referenciamento de item de outro Documento Fiscal Eletrônico - DF-e
-                    //DFeReferenciado.chaveAcesso := '';
-                    //DFeReferenciado.nItem := 1;
+                    // DFeReferenciado é uma lista: adicione um item para cada DF-e referenciado.
+                    // with Produto.DFeReferenciado.New do
+                    // begin
+                    //   chaveAcesso := '';
+                    //   nItem := 1;
+                    // end;
                end;
 
 
             with Imposto do
               begin
-
-
-
 
                 // lei da transparencia nos impostos
                 vTotTrib := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('tri_valor').AsCurrency;
@@ -6372,7 +6377,6 @@ begin
                         vICMSPrevisto := 18;
                       end
                       }
-
 
                    // Por Maxsuel Victor, 09/12/2025 - Reforma Tributária->  NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS
                       // A função de busca do ICMS ou CSOSN foi atualizada pelo acbr
@@ -6830,6 +6834,38 @@ begin
                         IBSCBS.gCredPresIBSZFM.competApur := Date;
                         IBSCBS.gCredPresIBSZFM.tpCredPresIBSZFM := tcpBensInformaticaOutros;
                         IBSCBS.gCredPresIBSZFM.vCredPresIBSZFM := 100;   }
+
+
+                         // Grupo de Operações em áreas incentivadas (ALC/ZFM) - CBS(alíquota zero)
+                          // Para operação não indicada = 0
+                          // Para operação indicada = 1
+                          // TtpALCZFMCBS = (tpALCZFMCBSnOpInd = 0, tpALCZFMCBSOpInd = 1);
+
+                          //IBSCBS.gIBSCBS.gCBS.gALCZFMCBS.tpALCZFMCBS := tpALCZFMCBSOpInd;
+
+                          // 1 - quando o forn. e dest. estiverem localizados em áreas incentivadas
+                          //     e operação amparada por alíq. zero da CBS e não se tratar de
+                          //     operação industrial com processo apovado na Suframa para o item
+                          // 2 - quando forn. e dest. em estiverem localizados em áreas incentivadas
+                          //     e operação amparada por aliq. zero da CBS e SE TRATAR DE
+                          //     operação industrial com processo aprovado na Suframa para o item
+
+                          //IBSCBS.gIBSCBS.gCBS.gALCZFMCBS.nProcSuframa:= '123456789';
+
+                          // Alíquota efetiva de ref. da CBS
+
+                          // IBSCBS.gIBSCBS.gCBS.gALCZFMCBS.pAliqEfetRegCBS := 1; // Percentual efetivo sem redução
+                          // IBSCBS.gIBSCBS.gCBS.gALCZFMCBS.vTribRegCBS     := 1; // Valor efetivo sem redução
+
+                          {if nt2026005 in NTsSelecionadas then
+                             begin
+                               IBSCBS.gTribSN.gIBSSN.pIBSSN := 10;
+                               IBSCBS.gTribSN.gIBSSN.vIBSSN := 10;
+
+                               IBSCBS.gTribSN.gCBSSN.pCBSSN := 10;
+                               IBSCBS.gTribSN.gCBSSN.vCBSSN := 10;
+                             end;
+                           }
                     end;
               end;
 
@@ -6940,10 +6976,25 @@ begin
             Total.IBSCBSTot.gEstornoCred.vIBSEstCred := dmGeral.BUS_CD_M_NFE_CXA.fieldByName('vlr_v_estorncred_ibsestcred').asCurrency;
             Total.IBSCBSTot.gEstornoCred.vCBSEstCred := dmGeral.BUS_CD_M_NFE_CXA.fieldByName('vlr_v_estorncred_cbsestcred').asCurrency;
 
+            {
+            if nt2026005 in NTsSelecionadas then
+               begin
+                  NotaF.NFe.Total.IBSCBSTot.gTribSN.vIBSSN := 10;
+                  NotaF.NFe.Total.IBSCBSTot.gTribSN.vCBSSN := 10;
+               end;
+            }
+
+
             // Valor total da NF-e com IBS / CBS / IS
             // 30/07/2026 - Assim estava incorreto ->  Total.vNFTot := dmGeral.BUS_CD_M_NFE_CXA.fieldByName('vlr_v_tot_ibs_cbs_is').asCurrency;
             Total.vNFTot := VlrNFTot
           end;
+
+
+      // Maxsuel Victor,  17/12/2026
+      // nt2026008 para quando funcionar:
+        // if nt2026008 in NTsSelecionadas then
+        //   NotaF.NFe.Total.vProdLiqTot := 100;
 
       Transp.modFrete :=StrTomodFrete(iRet, inttoStr(dmGeral.BUS_CD_M_NFE_CXA.FieldByName('ind_frete').AsInteger));
       Transp.Transporta.CNPJCPF  := dmGeral.BUS_CD_M_NFE_CXA.FieldByName('int_cnptra').AsString;
@@ -7260,6 +7311,56 @@ begin
          exporta.xLocDespacho := dm.Cds_NotasCapa.FieldByname('EXP_LOCAL_EMBARQUE').asString;
          exporta.xLocExporta  := dm.Cds_NotasCapa.FieldByname('EXP_LOCAL_EMBARQUE').asString;
        end; }
+
+
+
+
+       // Maxsuel Victor, em 18/12/2026
+
+       { if nt2026006 in NTsSelecionadas then
+           begin
+              pgtoVinc := NotaF.NFe.pgtoVinc.pgto.New;
+              pgtoVinc.tpMeioPgto := '17';
+              pgtoVinc.CNPJReceb := '05481336000137';
+              pgtoVinc.CNPJBasePSP := '05481336';
+              pgtoVinc.nPag := 1;
+              pgtoVinc.idTransacao := '1234567890123456';
+            end;}
+
+      // YA09 Troco
+      // Regra opcional: Informar se valor dos pagamentos maior que valor da nota.
+      // Regra obrigatória: Se informado, Não pode diferir de "(+) vPag (id:YA03) (-) vNF (id:W16)"
+      //  NotaF.NFe.pag.vTroco := 75;
+
+        {
+          abaixo o campo incluido no layout a partir da NT 2020/006
+        }
+        // CNPJ do Intermediador da Transação (agenciador, plataforma de delivery,
+        // marketplace e similar) de serviços e de negócios.
+             // NotaF.NFe.infIntermed.CNPJ := '';
+
+        // Nome do usuário ou identificação do perfil do vendedor no site do intermediador
+        // (agenciador, plataforma de delivery, marketplace e similar) de serviços e de
+        // negócios.
+
+             // NotaF.NFe.infIntermed.idCadIntTran := '';
+
+      //Campos específicos para agropecuario / defensivo
+      // Devemos gerar somente o grupo defensivo ou o grupo guiaTransito
+      (*
+        Defensivo := NotaF.NFe.Agropecuario.defensivo.New;
+        Defensivo.nReceituario := '123';
+        Defensivo.CPFRespTec := '12345678901';
+      *)
+
+      //Campos específicos para agropecuario / guiaTransito
+      (*
+        NotaF.NFe.Agropecuario.guiaTransito.tpGuia := tpgGuiaFlorestal;
+        NotaF.NFe.Agropecuario.guiaTransito.UFGuia := 'SP';
+        NotaF.NFe.Agropecuario.guiaTransito.serieGuia := '1';
+        NotaF.NFe.Agropecuario.guiaTransito.nGuia := '1';
+      *)
+
    end;
 
 end;
