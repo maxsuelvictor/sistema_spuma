@@ -5758,7 +5758,7 @@ begin
       }
 
      // Maxsuel Victor, 16/12/2026
-     Ide.indPres := pcEntregaDomicilio;
+     Ide.indPres := pcTeleatendimento;
 
      if dmGeral.BUS_CD_M_NFE_CXA.FieldByName('UF_EMPRESA').AsString <> dmGeral.BUS_CD_M_NFE_CXA.FieldByName('UF_EMITENTE').AsString Then
         begin
@@ -5778,13 +5778,10 @@ begin
         ide.idDest := doExterior; }
 
 
-
-
-
      // Por Maxsuel Victor, 05/12/2025 - Inserido mas sem haver com Reforma Tributária.
      // Indicador de intermediador/marketplace
         // [iiSemOperacao, iiOperacaoSemIntermediador, iiOperacaoComIntermediador]);
-     Ide.indIntermed := iiSemOperacao;
+     Ide.indIntermed := iiOperacaoSemIntermediador;
 
 
      // Por Maxsuel Victor, 05/12/2025 - Reforma Tributária->  NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS
@@ -8762,7 +8759,9 @@ begin
   NFE.DANFE.MargemSuperior := 5;
   NFE.DANFE.MargemInferior := 5;
 
-  Danfe.FastFile       := ExtractFileDir(application.ExeName) + '\Report\DANFeRetrato.fr3';
+    //Danfe.FastFile       := ExtractFileDir(application.ExeName) + '\Report\DANFeRetrato.fr3';
+
+  Danfe.FastFile       := ExtractFileDir(application.ExeName) + '\Report\DANFeRetrato_RTC.fr3';
   Danfe.FastFileEvento := ExtractFileDir(application.ExeName) + '\Report\EVENTOS.fr3';
 
   LerConfiguracao;

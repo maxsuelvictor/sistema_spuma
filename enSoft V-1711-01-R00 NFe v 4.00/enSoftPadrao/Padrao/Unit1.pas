@@ -3177,7 +3177,7 @@ begin
       dmGeral.BUS_CD_M_NFE_ITE_CXA.First;
       while not dmGeral.BUS_CD_M_NFE_ITE_CXA.eof do
         begin
-              with Det.Add do
+           with Det.Add do
                begin
                  {
                  Prod.nItem    := 1; // Número sequencial, para cada item deve ser incrementado
@@ -3214,6 +3214,13 @@ begin
                                 Prod.cProd    := dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('INT_COD_FABRICA').AsString;
 
 
+                           // Implementação futura
+                           {if nt2026008 in NTsSelecionadas then
+                              begin
+                                Prod.vUnComLiq := 100;
+                                Prod.vProdLiq := 100;
+                              end;}
+
                            Prod.cEAN     := '';
                            Prod.cEANTrib  := '';
                            // Nota técnica: NT_2016_002_v1.42
@@ -3235,6 +3242,16 @@ begin
                            Prod.NCM      := Trim(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('int_id_ncm').AsString);
                            if trim(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('int_cest_ncm').AsString) <> '' then
                               Prod.CEST  := trim(dmGeral.BUS_CD_M_NFE_ITE_CXA.FieldByName('int_cest_ncm').AsString);
+
+                           // Para 01/03/2027
+                           //if nt2026005 in NTsSelecionadas then
+                             // Prod.cAtivSN := caRevendaMercadorias;
+
+                            // Reforma Tributária
+                                // Não precisa informar.
+                            // if rgReformaTributaria.ItemIndex = 0 then
+                            //   Prod.tpCredPresIBSZFM := tcpSemCredito;
+
 
 
                            Prod.EXTIPI   := '';
@@ -3272,7 +3289,29 @@ begin
                            if trim(composicao) <> '' then
                               infAdProd := composicao;
 
-                 with Imposto do
+
+                           if dmgeral.CAD_CD_C_PAR_CTR.FieldByName('usa_reforma_tributaria').AsBoolean then
+                              begin
+                                // Indicador de fornecimento de bem móvel usado
+                                Prod.indBemMovelUsado := ibmuNenhum;
+
+                                // Valor total do Item, correspondente à sua participação no total da nota.
+                                // A soma dos itens deverá corresponder ao total da nota.
+                                vItem := Prod.vProd
+                                         - Prod.vDesc
+                                         + Prod.vFrete
+                                         + Prod.vSeg
+                                         + Prod.vOutro;
+                                // Referenciamento de item de outro Documento Fiscal Eletrônico - DF-e
+                                // DFeReferenciado é uma lista: adicione um item para cada DF-e referenciado.
+                                // with DFeReferenciado.New do
+                                // begin
+                                //   chaveAcesso := '';
+                                //   nItem := 1;
+                                // end;
+                              end;
+
+              with Imposto do
                   begin
                     // lei da transparencia nos impostos
                     {vTotTrib := 0;
@@ -3404,6 +3443,12 @@ begin
                                     end;
                                end;
 
+                               if dmgeral.CAD_CD_C_PAR_CTR.FieldByName('usa_reforma_tributaria').AsBoolean then
+                                  begin
+                                     IBSCBS.CST := cst000;
+                                     IBSCBS.cClassTrib := '000001';
+                                     IBSCBS.indDoacao := tieNenhum;
+                                  end;
 
         //Grupo para serviços
         {            with ISSQN do
