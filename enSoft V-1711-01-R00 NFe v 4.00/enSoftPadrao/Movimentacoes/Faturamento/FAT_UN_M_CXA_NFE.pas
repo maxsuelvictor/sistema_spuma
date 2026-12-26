@@ -4218,8 +4218,11 @@ begin
 
        if trim(dmGeral.BUS_CD_M_NFE_CXA.FieldByName('SERIE').AsString) <> 'X' then
            begin
+             // Maxsuel Victor, 22-12-2026 , ao fatura o nro_recibo não vem mais.
+            // if not ( (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NUMERO').AsInteger > 0) and
+            //           ( trim(dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_RECIBO').AsString) <> '') and
+            //           (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('STATUS').AsInteger = 1) ) then
               if not ( (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NUMERO').AsInteger > 0) and
-                       ( trim(dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_RECIBO').AsString) <> '') and
                        (dmGeral.BUS_CD_M_NFE_CXA.FieldByName('STATUS').AsInteger = 1) ) then
                  begin
                    ShowMessage('Nota fiscal em aberto! ' + #13 +

@@ -314,6 +314,7 @@ implementation
 uses
   strutils, math, TypInfo, DateUtils, ufrmStatus, synacode, ACBrNFe.Classes,blcksock,
   pcnConversaoNFe, ACBrDFeConfiguracoes, pcnAuxiliar, ACBrDFeSSL,ACBrDFe.Conversao,
+  ACBrNFe.Conversao,
   //pcnNFeRTXT,
   FileCtrl, uDmGeral, FAT_RN_M_NFE, uProxy, FAT_RN_M_CXA, enFunc,
   FAT_UN_M_CXA_NFE_FPG;
@@ -760,6 +761,9 @@ begin
   finally
 
   end;
+
+  chkReformaTributaria.Checked := dmgeral.CAD_CD_C_PAR_CTR.FieldByName('usa_reforma_tributaria').AsBoolean;
+
 end;
 
 procedure TfrmNFCe.btnSalvarConfigClick(Sender: TObject);
@@ -886,7 +890,7 @@ begin
   //if OpenDialog1.Execute then
   //begin
 
-    xml := ACBrNFe1.Configuracoes.Arquivos.PathSalvar+'\NFCe\'+
+    xml := ACBrNFe1.Configuracoes.Arquivos.PathSalvar+'NFCe\NFCe\'+
                                dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_CHAVE').AsString+'-nfe.xml';
 
     ACBrNFe1.NotasFiscais.Clear;
@@ -2938,6 +2942,17 @@ var
   iSeq: integer;
   NroAutorizCartao: String;
   composicao: String;
+
+  vBaseCalculo : Currency;
+  vAliqIBS     : Currency;
+  vAliqCBS     : Currency;
+  vValorIBS    : Currency;
+  vValorCBS    : Currency;
+
+  vTotalIBSSN           : Currency;
+  vTotalCBSSN           : Currency;
+  vTotalItens           : Currency;
+  vTotalProdutosLiquidos: Currency;
 begin
   with ACBrNFe1.NotasFiscais.Add.NFe do
    begin
@@ -3172,7 +3187,16 @@ begin
       Entrega.xMun    := '';
       Entrega.UF      := '';}
 
-//Adicionando Produtos
+
+
+      // Maxsuel Victor ,  22/12/2026
+        // Para Simples Nacional
+      vTotalIBSSN := 0;
+      vTotalCBSSN := 0;
+      vTotalItens := 0;
+      vTotalProdutosLiquidos := 0;
+
+      //Adicionando Produtos
       iSeq := 0;
       dmGeral.BUS_CD_M_NFE_ITE_CXA.First;
       while not dmGeral.BUS_CD_M_NFE_ITE_CXA.eof do
@@ -3445,9 +3469,45 @@ begin
 
                                if dmgeral.CAD_CD_C_PAR_CTR.FieldByName('usa_reforma_tributaria').AsBoolean then
                                   begin
-                                     IBSCBS.CST := cst000;
-                                     IBSCBS.cClassTrib := '000001';
-                                     IBSCBS.indDoacao := tieNenhum;
+                                    // Se simples nacional
+                                    if dmGeral.CAD_CD_C_PAR.FieldByName('int_reg_tributario').AsInteger=0 then
+                                       begin
+                                           IBSCBS.CST := cst000;
+                                           IBSCBS.cClassTrib := '000001';
+                                           IBSCBS.indDoacao := tieNenhum;
+
+                                           //if nt2026005 in NTsSelecionadas then
+                                            //   begin
+
+                                                    // Alíquotas estimadas para demonstração
+                                                    vAliqIBS := 0.0142;
+                                                    vAliqCBS := 1.2810;
+
+                                                    // Venda comum sem outros acréscimos
+                                                    vBaseCalculo := Prod.vProd - Prod.vDesc;
+
+                                                    // Cálculo dos impostos
+                                                    vValorIBS := SimpleRoundTo(
+                                                      (vBaseCalculo * vAliqIBS) / 100, -2);
+
+                                                    vValorCBS := SimpleRoundTo(
+                                                      (vBaseCalculo * vAliqCBS) / 100, -2);
+
+                                                    // IBS
+                                                    IBSCBS.gTribSN.gIBSSN.pIBSSN := vAliqIBS;
+                                                    IBSCBS.gTribSN.gIBSSN.vIBSSN := vValorIBS;
+
+                                                    // CBS
+                                                    IBSCBS.gTribSN.gCBSSN.pCBSSN := vAliqCBS;
+                                                    IBSCBS.gTribSN.gCBSSN.vCBSSN := vValorCBS;
+
+                                                    // para os totais
+                                                    vTotalIBSSN := vTotalIBSSN + IBSCBS.gTribSN.gIBSSN.vIBSSN;
+                                                    vTotalCBSSN := vTotalCBSSN + IBSCBS.gTribSN.gCBSSN.vCBSSN;
+
+                                                    vTotalItens := vTotalItens + vItem;
+                                            //   end;
+                                       end;
                                   end;
 
         //Grupo para serviços
@@ -3549,7 +3609,23 @@ begin
                   Total.ISSQNTot.vPIS    := 0;
                   Total.ISSQNTot.vCOFINS := 0;
 
+                  // Maxsuel Victor, 22/12/2026
+                  if dmgeral.CAD_CD_C_PAR_CTR.FieldByName('usa_reforma_tributaria').AsBoolean then
+                     begin
+                       // Se simples nacional
+                       if dmGeral.CAD_CD_C_PAR.FieldByName('int_reg_tributario').AsInteger=0 then
+                          begin
+                            // Totalizadores do Simples Nacional
+                            Total.IBSCBSTot.gTribSN.vIBSSN := vTotalIBSSN;
+                            Total.IBSCBSTot.gTribSN.vCBSSN := vTotalCBSSN;
 
+                            // Valor total da NFC-e
+                            Total.vNFTot := vTotalItens;
+
+
+                            Total.vProdLiqTot := vTotalProdutosLiquidos;
+                          end;
+                     end;
 
 {      Total.retTrib.vRetPIS    := 0;
       Total.retTrib.vRetCOFINS := 0;
@@ -3614,7 +3690,8 @@ begin
                       fpValeAlimentacao, fpValeRefeicao, fpValePresente, fpValeCombustivel,
                       fpOutro);}
 
-              with pag.Add do //PAGAMENTOS apenas para NFC-e
+              //with pag.Add do //PAGAMENTOS apenas para NFC-e
+              with pag.New do //PAGAMENTOS apenas para NFC-e
                    begin
                      //indPag :=
                      if dmGeral.BUS_CD_M_NFE_TIT_CXA.FieldByName('int_docimpresso').AsInteger = 5 then
@@ -3794,7 +3871,7 @@ begin
 
   ACBrNFe1.EventoNFe.Evento.Clear;
   //  ACBrNFe1.EvnvEvento.EnvEventoNFe.idLote := StrToInt(idLote) ;
-  with ACBrNFe1.EventoNFe.Evento.Add do
+  with ACBrNFe1.EventoNFe.Evento.New do
    begin
      infEvento.chNFe := Chave;
      infEvento.CNPJ   := CNPJ;
@@ -3826,6 +3903,9 @@ begin
   ACBrNFe1.WebServices.Consulta.Executar;
   CanStatus    := IntToStr(ACBrNFe1.WebServices.Consulta.cStat);
   CanProtocolo := ACBrNFe1.WebServices.Consulta.Protocolo;
+
+  ShowMessage('Status: ' + CanStatus + #13 +
+              'Protocolo: ' + CanProtocolo);
 
   if (trim(CanStatus) = '101') or (trim(CanStatus) = '135') then
      begin

@@ -1795,6 +1795,10 @@
             <Form>FAT_FM_M_PED_SQA</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="..\enSoftPadrao\Movimentacoes\Faturamento\FAT_UN_M_CXA_NFE_MDT.pas">
+            <Form>FAT_FM_M_CXA_NFE_MDT</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>
             <CfgParent>Base</CfgParent>

@@ -743,7 +743,7 @@ begin
 
             dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_RECIBO').AsString    := Recibo;
             dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_CHAVE').AsString     :=
-                                  NFE.NotasFiscais.Items[i].NFe.procNFe.chNFe;
+                                  NFE.NotasFiscais.Items[i].NFe.procNFe.chDFe;
             dmGeral.BUS_CD_M_NFE_CXA.FieldByName('NFE_PROTOCOLO').AsString :=
                                   NFE.NotasFiscais.Items[i].NFe.procNFe.nProt;
             dmGeral.BUS_CD_M_NFE_CXA.FieldByName('FATURADA').AsBoolean     := true;  // Quer dizer que a nota foi emitida pela própria empresa e não de terceiros.
